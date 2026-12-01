@@ -53,6 +53,7 @@
 - **Vercel (CI/CD Production):** [https://cyberlviv-academy.vercel.app/](https://cyberlviv-academy.vercel.app/)
 - **Галерея арени (Fancybox v5):** [https://cyberlviv-academy.vercel.app/#gallery](https://cyberlviv-academy.vercel.app/#gallery)
 - **Слайдер відгуків (Swiper.js v11):** [https://cyberlviv-academy.vercel.app/#reviews](https://cyberlviv-academy.vercel.app/#reviews)
+- **Хмарна IDE StackBlitz (Live Import):** [https://stackblitz.com/github/maksymivantsivpp2025/cyberlviv-academy](https://stackblitz.com/github/maksymivantsivpp2025/cyberlviv-academy)
 - **GitHub Pages:** [https://maksymivantsivpp2025.github.io/cyberlviv-academy/](https://maksymivantsivpp2025.github.io/cyberlviv-academy/)
 - **Netlify Hosting:** [https://cyberlviv-lab6.netlify.app/](https://cyberlviv-lab6.netlify.app/)
 
