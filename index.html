@@ -54,7 +54,12 @@
     };
   </script>
 
-  <!-- Користувацькі стилі бренду та змінні :root для медіаінтеграцій (ЛР №7) -->
+  <!-- Динамічні JS-бібліотеки (CSS підключаються у <head> для запобігання FOUC — ЛР №10) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+  <!-- Користувацькі стилі бренду та змінні :root для медіаінтеграцій (ЛР №7–10) -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="bg-cyber-bg text-white font-sans antialiased selection:bg-cyber-primary selection:text-white overflow-x-hidden">
@@ -119,6 +124,7 @@
           <a href="#promo-video" title="Відеопрезентація кіберарени" class="text-xs 2xl:text-sm font-medium text-cyber-muted hover:text-cyber-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan rounded px-1 transition-colors duration-200 whitespace-nowrap">Відеоогляд</a>
           <a href="#calculator" title="Калькулятор ігрового часу" class="text-xs 2xl:text-sm font-medium text-cyber-muted hover:text-cyber-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan rounded px-1 transition-colors duration-200 whitespace-nowrap">Калькулятор</a>
           <a href="#parents" title="Безпека та здоров'я для батьків" class="text-xs 2xl:text-sm font-medium text-cyber-muted hover:text-cyber-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan rounded px-1 transition-colors duration-200 whitespace-nowrap">Батькам</a>
+          <a href="#gallery" title="Галерея арени 360Hz та UI-активів" class="text-xs 2xl:text-sm font-medium text-cyber-muted hover:text-cyber-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan rounded px-1 transition-colors duration-200 whitespace-nowrap">Галерея</a>
           <a href="#reviews" title="Відгуки випускників та батьків" class="text-xs 2xl:text-sm font-medium text-cyber-muted hover:text-cyber-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan rounded px-1 transition-colors duration-200 whitespace-nowrap">Відгуки</a>
           <a href="#contacts-map" title="Інтерактивна карта та інформери" class="text-xs 2xl:text-sm font-medium text-cyber-muted hover:text-cyber-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan rounded px-1 transition-colors duration-200 whitespace-nowrap">Карта &amp; Хаб</a>
         </nav>
@@ -150,6 +156,7 @@
         <a href="#promo-video" title="Відеопрезентація кіберарени" class="mobile-link px-3 py-2 rounded-lg text-base font-medium text-cyber-muted hover:text-white hover:bg-cyber-surface transition">Відеопрезентація арени</a>
         <a href="#calculator" title="Калькулятор ігрового часу" class="mobile-link px-3 py-2 rounded-lg text-base font-medium text-cyber-muted hover:text-white hover:bg-cyber-surface transition">Калькулятор ігрового часу</a>
         <a href="#parents" title="Інформація для батьків" class="mobile-link px-3 py-2 rounded-lg text-base font-medium text-cyber-muted hover:text-white hover:bg-cyber-surface transition">Інформація для батьків</a>
+        <a href="#gallery" title="Галерея арени та UI-активів" class="mobile-link px-3 py-2 rounded-lg text-base font-medium text-cyber-muted hover:text-white hover:bg-cyber-surface transition">Галерея арени (360Hz)</a>
         <a href="#reviews" title="Відгуки випускників" class="mobile-link px-3 py-2 rounded-lg text-base font-medium text-cyber-muted hover:text-white hover:bg-cyber-surface transition">Відгуки учнів</a>
         <a href="#contacts-map" title="Інтерактивна карта та інформери" class="mobile-link px-3 py-2 rounded-lg text-base font-medium text-cyber-muted hover:text-white hover:bg-cyber-surface transition">Карта арени та інформери</a>
       </nav>
@@ -182,6 +189,17 @@
             <h1 id="hero-title" class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-display font-bold text-white leading-tight">
               Твій шлях від пабліків до <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-neon to-cyber-cyan">професійної кіберсцени</span> у Львові
             </h1>
+
+            <!-- Інтерактивний HUD-термінал друку тексту (Typed.js — ЛР №10) -->
+            <div class="bg-cyber-surface/85 border border-cyber-border-cyan/60 rounded-xl px-4 py-3 flex items-center gap-3 min-h-[48px] max-w-2xl shadow-card-dark">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-cyber-cyan/10 border border-cyber-cyan/40 text-[11px] font-display font-bold text-cyber-cyan shrink-0 uppercase tracking-wider">
+                <i class="fas fa-terminal" aria-hidden="true"></i> HUD
+              </span>
+              <p class="text-xs sm:text-sm font-display font-semibold text-white leading-snug">
+                <span id="typed-text" class="text-cyber-cyan"></span>
+                <noscript>CS2 Pro Aim: вихід на Faceit Level 10 за 12 тижнів.</noscript>
+              </p>
+            </div>
 
             <p class="text-base sm:text-lg text-cyber-muted max-w-2xl leading-relaxed">
               Тренуйся під керівництвом чинних pro-гравців у CS2, Dota 2 та Valorant. Прокачуй скіли, контролюй ігровий час без вигорання, виходь на драфти академій і вигравай перші призові вже за 3 місяці.
@@ -243,7 +261,7 @@
     <section id="benefits" class="py-12 md:py-24 border-b border-cyber-border" aria-labelledby="benefits-title">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="text-center max-w-3xl mx-auto mb-10 md:mb-16 space-y-3">
+        <div class="text-center max-w-3xl mx-auto mb-10 md:mb-16 space-y-3" data-aos="fade-up">
           <p class="text-xs font-display font-semibold tracking-widest text-cyber-cyan uppercase">Наша методологія</p>
           <h2 id="benefits-title" class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white">
             Чому обирають «КіберЛьвів»
@@ -255,7 +273,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           
-          <article class="hud-card-frame bg-cyber-surface border border-cyber-border rounded-xl p-6 sm:p-8 hover:border-cyber-cyan/40 hover:bg-cyber-hover transition duration-300 space-y-4">
+          <article class="hud-card-frame bg-cyber-surface border border-cyber-border rounded-xl p-6 sm:p-8 hover:border-cyber-cyan/40 hover:bg-cyber-hover transition duration-300 space-y-4" data-aos="fade-up" data-aos-delay="0">
             <div class="w-14 h-14 rounded-lg bg-cyber-bg border border-cyber-border flex items-center justify-center">
               <img src="assets/icons/icon-speed.svg" alt="Іконка швидкості реакції та низького пінгу" class="w-8 h-8">
             </div>
@@ -265,7 +283,7 @@
             </p>
           </article>
 
-          <article class="hud-card-frame bg-cyber-surface border border-cyber-border rounded-xl p-6 sm:p-8 hover:border-cyber-cyan/40 hover:bg-cyber-hover transition duration-300 space-y-4">
+          <article class="hud-card-frame bg-cyber-surface border border-cyber-border rounded-xl p-6 sm:p-8 hover:border-cyber-cyan/40 hover:bg-cyber-hover transition duration-300 space-y-4" data-aos="fade-up" data-aos-delay="100">
             <div class="w-14 h-14 rounded-lg bg-cyber-bg border border-cyber-border flex items-center justify-center">
               <img src="assets/icons/icon-analytics.svg" alt="Іконка радарної аналітики ігрових навичок" class="w-8 h-8">
             </div>
@@ -275,7 +293,7 @@
             </p>
           </article>
 
-          <article class="hud-card-frame bg-cyber-surface border border-cyber-border rounded-xl p-6 sm:p-8 hover:border-cyber-cyan/40 hover:bg-cyber-hover transition duration-300 space-y-4 sm:col-span-2 lg:col-span-1">
+          <article class="hud-card-frame bg-cyber-surface border border-cyber-border rounded-xl p-6 sm:p-8 hover:border-cyber-cyan/40 hover:bg-cyber-hover transition duration-300 space-y-4 sm:col-span-2 lg:col-span-1" data-aos="fade-up" data-aos-delay="200">
             <div class="w-14 h-14 rounded-lg bg-cyber-bg border border-cyber-border flex items-center justify-center">
               <img src="assets/icons/icon-security.svg" alt="Іконка захисту здоров'я та дисципліни гравця" class="w-8 h-8">
             </div>
@@ -296,7 +314,7 @@
     <section id="programs" class="py-12 md:py-24 bg-cyber-alt border-b border-cyber-border" aria-labelledby="programs-title">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="text-center max-w-3xl mx-auto mb-10 md:mb-16 space-y-3">
+        <div class="text-center max-w-3xl mx-auto mb-10 md:mb-16 space-y-3" data-aos="fade-up">
           <p class="text-xs font-display font-semibold tracking-widest text-cyber-neon uppercase">Навчальні програми та тарифи</p>
           <h2 id="programs-title" class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white">
             Дисципліни та буткемпи академії
@@ -306,7 +324,7 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-aos="fade-up" data-aos-delay="100">
 
           <!-- Картка 1: CS2 Pro Aim -->
           <article class="bg-cyber-surface border border-cyber-border rounded-xl overflow-hidden hover:border-cyber-primary/60 hover:shadow-card-dark transition duration-300 flex flex-col justify-between">
@@ -619,58 +637,397 @@
     </section>
 
     <!-- ======================================================================
-         8. СОЦІАЛЬНІ ДОКАЗИ ТА ВІДГУКИ (SOCIAL PROOF / TESTIMONIALS)
-         Рефакторинг за методом Pick Element (Кейс 1): семантичні <article class="user-review">
+         8. ГАЛЕРЕЯ LAN-АРЕНИ 360HZ ТА UI-АКТИВІВ (FANCYBOX V5 — ЛР №10)
+         CSS Grid із групуванням data-fancybox="cyberlviv-gallery", data-caption та зумом Panzoom
          ====================================================================== -->
-    <section id="reviews" class="py-12 md:py-24 bg-cyber-alt border-b border-cyber-border" aria-labelledby="reviews-title">
+    <section id="gallery" class="py-12 md:py-24 bg-cyber-bg border-b border-cyber-border" aria-labelledby="gallery-title">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="text-center max-w-3xl mx-auto mb-10 md:mb-16 space-y-3">
-          <p class="text-xs font-display font-semibold tracking-widest text-cyber-cyan uppercase">Соціальний доказ • Результати</p>
-          <h2 id="reviews-title" class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white">
-            Відгуки випускників та батьків
+
+        <div class="text-center max-w-3xl mx-auto mb-10 md:mb-16 space-y-3" data-aos="fade-up">
+          <p class="text-xs font-display font-semibold tracking-widest text-cyber-neon uppercase">Інтерактивний альбом • Fancybox v5</p>
+          <h2 id="gallery-title" class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white">
+            Галерея LAN-арени 360Hz та UI-активів «КіберЛьвів»
           </h2>
           <p class="text-sm sm:text-base text-cyber-muted">
-            Реальні історії гравців зі Львова, які структурували свій час і вийшли на новий рівень гри.
+            Концепт-арт нашої арени та фірмові графічні UI-активи дизайн-системи Cyber-Athletic HUD (ЛР №3). Натисніть на будь-яку картку для повноекранного перегляду із зумом та навігацією.
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <!-- Семантичний вузол відгуку 1 (відрефакторено методом Pick Element) -->
-          <article class="user-review bg-cyber-surface border border-cyber-border rounded-xl p-6 sm:p-8 space-y-4 flex flex-col justify-between hover:border-cyber-cyan/40 transition duration-300">
-            <p class="review-text text-sm text-cyber-muted italic leading-relaxed">
-              «За 3 місяці в КіберЛьвів підняв з 1450 до 2250 ELO на Faceit. Головне — перестав грати по 8 годин хаотично: калькулятор показав, що після 4-ї години мій Aim падає на 22%.»
-            </p>
-            <header class="pt-4 border-t border-cyber-border">
-              <h3 class="font-display font-bold text-sm text-white"><strong class="user-name">Назар К., 16 років</strong></h3>
-              <p class="text-xs text-cyber-cyan">Випускник буткемпу CS2 Pro Aim</p>
-            </header>
-          </article>
 
-          <!-- Семантичний вузол відгуку 2 (відрефакторено методом Pick Element) -->
-          <article class="user-review bg-cyber-surface border border-cyber-border rounded-xl p-6 sm:p-8 space-y-4 flex flex-col justify-between hover:border-cyber-primary/50 transition duration-300">
-            <p class="review-text text-sm text-cyber-muted italic leading-relaxed">
-              «Як мама я нарешті спокійна: син ходить у справжню спортивну секцію на вул. Франка, вчасно лягає спати, робить розминку і вже виграв свій перший студентський турнір.»
-            </p>
-            <header class="pt-4 border-t border-cyber-border">
-              <h3 class="font-display font-bold text-sm text-white"><strong class="user-name">Оксана Мельник</strong></h3>
-              <p class="text-xs text-cyber-neon">Мама учня (група Valorant U-17)</p>
-            </header>
-          </article>
+          <!-- Елемент галереї 1 -->
+          <a
+            href="assets/images/gallery/arena-hud-main.png"
+            data-fancybox="cyberlviv-gallery"
+            data-caption="Концепт-арт головної кіберарени «КіберЛьвів» 360Hz у неоновому стилі Cyber-Athletic HUD"
+            data-aos="fade-up"
+            data-aos-delay="0"
+            class="group relative block rounded-xl overflow-hidden bg-cyber-surface border border-cyber-border hover:border-cyber-cyan/60 hover:shadow-hud-cyan transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
+          >
+            <div class="relative h-60 overflow-hidden bg-cyber-alt">
+              <img
+                src="assets/images/gallery/arena-hud-main.png"
+                alt="Концепт-арт LAN-арени КіберЛьвів із неоновими HUD-панелями"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-zoom-in"
+              >
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-cyber-bg/85 backdrop-blur-sm border border-cyber-border-cyan text-[11px] font-display font-semibold text-cyber-cyan">
+                HUD ARENA
+              </span>
+              <span class="absolute top-3 right-3 w-9 h-9 rounded-lg bg-cyber-bg/85 border border-cyber-border flex items-center justify-center text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition duration-200" aria-hidden="true">
+                <i class="fas fa-magnifying-glass-plus text-cyber-cyan"></i>
+              </span>
+            </div>
+            <div class="p-4 border-t border-cyber-border">
+              <h3 class="font-display font-bold text-sm text-white group-hover:text-cyber-cyan transition">Кіберарена 360Hz (Концепт-арт)</h3>
+              <p class="text-xs text-cyber-muted mt-1">Флагманський візуальний актив залу телеметрії та змагань</p>
+            </div>
+          </a>
 
-          <!-- Семантичний вузол відгуку 3 (відрефакторено методом Pick Element) -->
-          <article class="user-review bg-cyber-surface border border-cyber-border rounded-xl p-6 sm:p-8 space-y-4 flex flex-col justify-between sm:col-span-2 lg:col-span-1 hover:border-cyber-cyan/40 transition duration-300">
-            <p class="review-text text-sm text-cyber-muted italic leading-relaxed">
-              «Розбір демок з тренером дав більше за місяць, ніж два роки соло-пабліків у Dota 2. Чітка телеметрія, круте залізо 360 Hz і топова командна атмосфера!»
-            </p>
-            <header class="pt-4 border-t border-cyber-border">
-              <h3 class="font-display font-bold text-sm text-white"><strong class="user-name">Данило В., 17 років</strong></h3>
-              <p class="text-xs text-cyber-cyan">Капітан складу Academy Draft</p>
-            </header>
-          </article>
+          <!-- Елемент галереї 2 -->
+          <a
+            href="assets/images/gallery/arena-bootcamp-hall.jpg"
+            data-fancybox="cyberlviv-gallery"
+            data-caption="Тренувальний буткемп у Львові: ергономічні зони, 360Hz монітори та контроль постави"
+            data-aos="fade-up"
+            data-aos-delay="100"
+            class="group relative block rounded-xl overflow-hidden bg-cyber-surface border border-cyber-border hover:border-cyber-primary/60 hover:shadow-hud-crimson transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
+          >
+            <div class="relative h-60 overflow-hidden bg-cyber-alt">
+              <img
+                src="assets/images/gallery/arena-bootcamp-hall.jpg"
+                alt="Тренувальний зал буткемпу КіберЛьвів"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500 cursor-zoom-in"
+              >
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-cyber-bg/85 backdrop-blur-sm border border-cyber-primary/60 text-[11px] font-display font-semibold text-cyber-neon">
+                BOOTCAMP 360HZ
+              </span>
+              <span class="absolute top-3 right-3 w-9 h-9 rounded-lg bg-cyber-bg/85 border border-cyber-border flex items-center justify-center text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition duration-200" aria-hidden="true">
+                <i class="fas fa-magnifying-glass-plus text-cyber-neon"></i>
+              </span>
+            </div>
+            <div class="p-4 border-t border-cyber-border">
+              <h3 class="font-display font-bold text-sm text-white group-hover:text-cyber-neon transition">Ігровий простір LAN-буткемпу</h3>
+              <p class="text-xs text-cyber-muted mt-1">Робочі станції про-рівня та захищена локальна мережа</p>
+            </div>
+          </a>
+
+          <!-- Елемент галереї 3 -->
+          <a
+            href="assets/images/gallery/brand-emblem-3d.png"
+            data-fancybox="cyberlviv-gallery"
+            data-caption="Офіційна кіберспортивна емблема академії «КіберЛьвів» — символ Лева у тактичному HUD-прицілі"
+            data-aos="fade-up"
+            data-aos-delay="200"
+            class="group relative block rounded-xl overflow-hidden bg-cyber-surface border border-cyber-border hover:border-cyber-cyan/60 hover:shadow-hud-cyan transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
+          >
+            <div class="relative h-60 overflow-hidden bg-[#07080a] p-3">
+              <img
+                src="assets/images/gallery/brand-emblem-3d.png"
+                alt="Кіберспортивний логотип Лева академії КіберЛьвів"
+                loading="lazy"
+                class="w-full h-full object-contain group-hover:scale-105 transition duration-500 cursor-zoom-in"
+              >
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-cyber-bg/85 backdrop-blur-sm border border-cyber-border-cyan text-[11px] font-display font-semibold text-cyber-cyan">
+                BRAND EMBLEM
+              </span>
+              <span class="absolute top-3 right-3 w-9 h-9 rounded-lg bg-cyber-bg/85 border border-cyber-border flex items-center justify-center text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition duration-200" aria-hidden="true">
+                <i class="fas fa-magnifying-glass-plus text-cyber-cyan"></i>
+              </span>
+            </div>
+            <div class="p-4 border-t border-cyber-border">
+              <h3 class="font-display font-bold text-sm text-white group-hover:text-cyber-cyan transition">Айдентика та герб «КіберЛьвів»</h3>
+              <p class="text-xs text-cyber-muted mt-1">Фірмовий знак академії, розроблений на етапі UI-асетів (ЛР №3)</p>
+            </div>
+          </a>
+
+          <!-- Елемент галереї 4 -->
+          <a
+            href="assets/images/gallery/telemetry-radar-ui.png"
+            data-fancybox="cyberlviv-gallery"
+            data-caption="Іконка модуля радарної телеметрії та аналізу скілів (VOD, KDA, ротації на карті)"
+            data-aos="fade-up"
+            data-aos-delay="0"
+            class="group relative block rounded-xl overflow-hidden bg-cyber-surface border border-cyber-border hover:border-cyber-cyan/60 hover:shadow-hud-cyan transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
+          >
+            <div class="relative h-60 overflow-hidden bg-[#07080a] p-2">
+              <img
+                src="assets/images/gallery/telemetry-radar-ui.png"
+                alt="Графічний актив радарної телеметрії КіберЛьвів"
+                loading="lazy"
+                class="w-full h-full object-contain group-hover:scale-105 transition duration-500 cursor-zoom-in"
+              >
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-cyber-bg/85 backdrop-blur-sm border border-cyber-border-cyan text-[11px] font-display font-semibold text-cyber-cyan">
+                TELEMETRY UI
+              </span>
+              <span class="absolute top-3 right-3 w-9 h-9 rounded-lg bg-cyber-bg/85 border border-cyber-border flex items-center justify-center text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition duration-200" aria-hidden="true">
+                <i class="fas fa-magnifying-glass-plus text-cyber-cyan"></i>
+              </span>
+            </div>
+            <div class="p-4 border-t border-cyber-border">
+              <h3 class="font-display font-bold text-sm text-white group-hover:text-cyber-cyan transition">Радар телеметрії навичок</h3>
+              <p class="text-xs text-cyber-muted mt-1">Візуалізація прогресу гравця за ключовими метриками ролі</p>
+            </div>
+          </a>
+
+          <!-- Елемент галереї 5 -->
+          <a
+            href="assets/images/gallery/health-safety-ui.png"
+            data-fancybox="cyberlviv-gallery"
+            data-caption="Модуль Health &amp; Safety: контроль постави, перерв на розминку та режиму сну гравців"
+            data-aos="fade-up"
+            data-aos-delay="100"
+            class="group relative block rounded-xl overflow-hidden bg-cyber-surface border border-cyber-border hover:border-cyber-primary/60 hover:shadow-hud-crimson transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
+          >
+            <div class="relative h-60 overflow-hidden bg-[#07080a] p-2">
+              <img
+                src="assets/images/gallery/health-safety-ui.png"
+                alt="Графічний актив захисту здоров'я та режиму сну"
+                loading="lazy"
+                class="w-full h-full object-contain group-hover:scale-105 transition duration-500 cursor-zoom-in"
+              >
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-cyber-bg/85 backdrop-blur-sm border border-cyber-primary/60 text-[11px] font-display font-semibold text-cyber-neon">
+                HEALTH &amp; SAFETY
+              </span>
+              <span class="absolute top-3 right-3 w-9 h-9 rounded-lg bg-cyber-bg/85 border border-cyber-border flex items-center justify-center text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition duration-200" aria-hidden="true">
+                <i class="fas fa-magnifying-glass-plus text-cyber-neon"></i>
+              </span>
+            </div>
+            <div class="p-4 border-t border-cyber-border">
+              <h3 class="font-display font-bold text-sm text-white group-hover:text-cyber-neon transition">Модуль безпеки та сну</h3>
+              <p class="text-xs text-cyber-muted mt-1">Захист від перевтоми при роботі з калькулятором навантаження</p>
+            </div>
+          </a>
+
+          <!-- Елемент галереї 6 -->
+          <a
+            href="assets/images/gallery/hud-icons-system.png"
+            data-fancybox="cyberlviv-gallery"
+            data-caption="Уніфікована система кастомних UI-іконок Cyber-Athletic HUD (Швидкість, Захист, Аналітика)"
+            data-aos="fade-up"
+            data-aos-delay="200"
+            class="group relative block rounded-xl overflow-hidden bg-cyber-surface border border-cyber-border hover:border-cyber-cyan/60 hover:shadow-hud-cyan transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
+          >
+            <div class="relative h-60 overflow-hidden bg-[#07080a] p-3">
+              <img
+                src="assets/images/gallery/hud-icons-system.png"
+                alt="Уніфікована система UI-іконок дизайн-системи КіберЛьвів"
+                loading="lazy"
+                class="w-full h-full object-contain group-hover:scale-105 transition duration-500 cursor-zoom-in"
+              >
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-cyber-bg/85 backdrop-blur-sm border border-cyber-border-cyan text-[11px] font-display font-semibold text-cyber-cyan">
+                UI ICON KIT
+              </span>
+              <span class="absolute top-3 right-3 w-9 h-9 rounded-lg bg-cyber-bg/85 border border-cyber-border flex items-center justify-center text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition duration-200" aria-hidden="true">
+                <i class="fas fa-magnifying-glass-plus text-cyber-cyan"></i>
+              </span>
+            </div>
+            <div class="p-4 border-t border-cyber-border">
+              <h3 class="font-display font-bold text-sm text-white group-hover:text-cyber-cyan transition">Комплект UI-іконок HUD</h3>
+              <p class="text-xs text-cyber-muted mt-1">Власні векторні та растрові символи модулів академії</p>
+            </div>
+          </a>
 
         </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         9. СОЦІАЛЬНІ ДОКАЗИ ТА ВІДГУКИ (SWIPER.JS V11 КАРУСЕЛЬ — ЛР №10)
+         6 слайдів із циклом (loop), автоплеєм (pauseOnMouseEnter), стрілками,
+         пагінацією та адаптивними брейкпоінтами: 1 (320px) / 2 (768px) / 3 (1024px)
+         ====================================================================== -->
+    <section id="reviews" class="py-12 md:py-24 bg-cyber-alt border-b border-cyber-border" aria-labelledby="reviews-title">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-14" data-aos="fade-up">
+          <div class="max-w-2xl space-y-3">
+            <p class="text-xs font-display font-semibold tracking-widest text-cyber-cyan uppercase">Соціальний доказ • Swiper.js v11</p>
+            <h2 id="reviews-title" class="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white">
+              Відгуки випускників та батьків
+            </h2>
+            <p class="text-sm sm:text-base text-cyber-muted">
+              Реальні історії гравців зі Львова, які структурували свій час і вийшли на новий рівень гри. Наведіть курсор на картку, щоб призупинити автопрокрутку.
+            </p>
+          </div>
+
+          <!-- Кнопки навігації слайдера Swiper -->
+          <div class="flex items-center gap-3 shrink-0">
+            <button type="button" class="reviews-swiper-prev focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan" aria-label="Попередній відгук">
+              <i class="fas fa-chevron-left text-sm" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="reviews-swiper-next focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan" aria-label="Наступний відгук">
+              <i class="fas fa-chevron-right text-sm" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Офіційна розмітка Swiper.js v11 (.swiper -> .swiper-wrapper -> .swiper-slide) -->
+        <div class="swiper reviews-swiper pb-2">
+          <div class="swiper-wrapper">
+
+            <!-- Слайд 1 -->
+            <article class="swiper-slide user-review bg-cyber-surface border border-cyber-border rounded-xl p-6 sm:p-8 flex-col justify-between gap-6 hover:border-cyber-cyan/50 transition duration-300">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1 text-amber-400 text-xs" aria-label="Оцінка 5 з 5 зірок">
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-cyber-bg border border-cyber-border text-[11px] font-display text-cyber-cyan">CS2 • 2250 ELO</span>
+                </div>
+                <p class="review-text text-sm text-cyber-muted italic leading-relaxed">
+                  «За 3 місяці в КіберЛьвів підняв з 1450 до 2250 ELO на Faceit. Головне — перестав грати по 8 годин хаотично: калькулятор показав, що після 4-ї години мій Aim падає на 22%.»
+                </p>
+              </div>
+              <header class="pt-4 border-t border-cyber-border flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-cyber-cyan/15 border border-cyber-cyan/50 flex items-center justify-center font-display font-bold text-xs text-cyber-cyan shrink-0">НК</div>
+                <div>
+                  <h3 class="font-display font-bold text-sm text-white"><strong class="user-name">Назар К., 16 років</strong></h3>
+                  <p class="text-xs text-cyber-cyan">Випускник буткемпу CS2 Pro Aim</p>
+                </div>
+              </header>
+            </article>
+
+            <!-- Слайд 2 -->
+            <article class="swiper-slide user-review bg-cyber-surface border border-cyber-border rounded-xl p-6 sm:p-8 flex-col justify-between gap-6 hover:border-cyber-primary/50 transition duration-300">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1 text-amber-400 text-xs" aria-label="Оцінка 5 з 5 зірок">
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-cyber-bg border border-cyber-border text-[11px] font-display text-cyber-neon">VALORANT • U-17</span>
+                </div>
+                <p class="review-text text-sm text-cyber-muted italic leading-relaxed">
+                  «Як мама я нарешті спокійна: син ходить у справжню спортивну секцію на вул. Франка, вчасно лягає спати, робить розминку і вже виграв свій перший студентський турнір.»
+                </p>
+              </div>
+              <header class="pt-4 border-t border-cyber-border flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-cyber-primary/15 border border-cyber-primary/50 flex items-center justify-center font-display font-bold text-xs text-cyber-neon shrink-0">ОМ</div>
+                <div>
+                  <h3 class="font-display font-bold text-sm text-white"><strong class="user-name">Оксана Мельник</strong></h3>
+                  <p class="text-xs text-cyber-neon">Мама учня (група Valorant U-17)</p>
+                </div>
+              </header>
+            </article>
+
+            <!-- Слайд 3 -->
+            <article class="swiper-slide user-review bg-cyber-surface border border-cyber-border rounded-xl p-6 sm:p-8 flex-col justify-between gap-6 hover:border-cyber-cyan/50 transition duration-300">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1 text-amber-400 text-xs" aria-label="Оцінка 5 з 5 зірок">
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-cyber-bg border border-cyber-border text-[11px] font-display text-cyber-cyan">DOTA 2 • 6800 MMR</span>
+                </div>
+                <p class="review-text text-sm text-cyber-muted italic leading-relaxed">
+                  «Розбір демок з тренером дав більше за місяць, ніж два роки соло-пабліків у Dota 2. Чітка телеметрія, круте залізо 360 Hz і топова командна атмосфера!»
+                </p>
+              </div>
+              <header class="pt-4 border-t border-cyber-border flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-cyber-cyan/15 border border-cyber-cyan/50 flex items-center justify-center font-display font-bold text-xs text-cyber-cyan shrink-0">ДВ</div>
+                <div>
+                  <h3 class="font-display font-bold text-sm text-white"><strong class="user-name">Данило В., 17 років</strong></h3>
+                  <p class="text-xs text-cyber-cyan">Капітан складу Academy Draft</p>
+                </div>
+              </header>
+            </article>
+
+            <!-- Слайд 4 -->
+            <article class="swiper-slide user-review bg-cyber-surface border border-cyber-border rounded-xl p-6 sm:p-8 flex-col justify-between gap-6 hover:border-cyber-primary/50 transition duration-300">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1 text-amber-400 text-xs" aria-label="Оцінка 5 з 5 зірок">
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-cyber-bg border border-cyber-border text-[11px] font-display text-cyber-neon">VALORANT • ASCENDANT 3</span>
+                </div>
+                <p class="review-text text-sm text-cyber-muted italic leading-relaxed">
+                  «Після треку Radiant Protocol та щоденної Aim Lab-телеметрії мій headshot-відсоток зріс із 19% до 31%. Окремий плюс — робота зі спортивним психологом перед клатчами.»
+                </p>
+              </div>
+              <header class="pt-4 border-t border-cyber-border flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-cyber-primary/15 border border-cyber-primary/50 flex items-center justify-center font-display font-bold text-xs text-cyber-neon shrink-0">СК</div>
+                <div>
+                  <h3 class="font-display font-bold text-sm text-white"><strong class="user-name">Софія Коваль, 18 років</strong></h3>
+                  <p class="text-xs text-cyber-neon">Роль Duelist / VCT Open Qualifiers</p>
+                </div>
+              </header>
+            </article>
+
+            <!-- Слайд 5 -->
+            <article class="swiper-slide user-review bg-cyber-surface border border-cyber-border rounded-xl p-6 sm:p-8 flex-col justify-between gap-6 hover:border-cyber-cyan/50 transition duration-300">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1 text-amber-400 text-xs" aria-label="Оцінка 5 з 5 зірок">
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-cyber-bg border border-cyber-border text-[11px] font-display text-cyber-cyan">JUNIOR • БАТЬКИ</span>
+                </div>
+                <p class="review-text text-sm text-cyber-muted italic leading-relaxed">
+                  «Найбільше підкупив щотижневий звіт батькам і правило 50/10 — кожну годину діти роблять розминку для спини й очей. У сина навіть покращились оцінки з математики.»
+                </p>
+              </div>
+              <header class="pt-4 border-t border-cyber-border flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-cyber-cyan/15 border border-cyber-cyan/50 flex items-center justify-center font-display font-bold text-xs text-cyber-cyan shrink-0">ІТ</div>
+                <div>
+                  <h3 class="font-display font-bold text-sm text-white"><strong class="user-name">Ігор Ткачук</strong></h3>
+                  <p class="text-xs text-cyber-cyan">Батько учасника CS2 Young Lions</p>
+                </div>
+              </header>
+            </article>
+
+            <!-- Слайд 6 -->
+            <article class="swiper-slide user-review bg-cyber-surface border border-cyber-border rounded-xl p-6 sm:p-8 flex-col justify-between gap-6 hover:border-cyber-primary/50 transition duration-300">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1 text-amber-400 text-xs" aria-label="Оцінка 5 з 5 зірок">
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-cyber-bg border border-cyber-border text-[11px] font-display text-cyber-neon">ANALYTICS • PRO IGL</span>
+                </div>
+                <p class="review-text text-sm text-cyber-muted italic leading-relaxed">
+                  «Курс IGL Track навчив будувати командну економіку і читати таймінги опонента за тепловими картами Faceit. Наш ростер із Львівської політехніки виграв Lviv Student Cup!»
+                </p>
+              </div>
+              <header class="pt-4 border-t border-cyber-border flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-cyber-primary/15 border border-cyber-primary/50 flex items-center justify-center font-display font-bold text-xs text-cyber-neon shrink-0">АБ</div>
+                <div>
+                  <h3 class="font-display font-bold text-sm text-white"><strong class="user-name">Артем Бойко, 19 років</strong></h3>
+                  <p class="text-xs text-cyber-neon">IGL команди Lviv Polytech Five</p>
+                </div>
+              </header>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Контейнер клікабельної пагінації Swiper -->
+        <div class="reviews-swiper-pagination flex items-center justify-center gap-2 mt-8"></div>
 
       </div>
     </section>
@@ -893,7 +1250,7 @@
           </div>
 
           <!-- Права колонка (7 колонок на lg): Картка форми з верхньою градієнтною смужкою -->
-          <div class="lg:col-span-7">
+          <div class="lg:col-span-7" data-aos="fade-up" data-aos-delay="100">
             <div class="bg-cyber-surface border border-cyber-border rounded-2xl overflow-hidden shadow-card-dark">
               <!-- Верхня акцентна градієнтна лінія (як у прикладі методички) -->
               <div class="h-1.5 w-full bg-gradient-to-r from-cyber-primary via-cyber-neon to-cyber-cyan" aria-hidden="true"></div>
@@ -1351,6 +1708,15 @@
 
   <!-- Модуль клієнтської RegEx-валідації форми зворотного зв'язку та модального вікна (ЛР №9) -->
   <script src="assets/js/validation.js" defer></script>
+
+  <!-- Динамічні Vanilla JS-бібліотеки через CDN jsDelivr (ЛР №10) -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Модуль ініціалізації та конфігурації JS-плагінів проєкту КіберЛьвів (ЛР №10) -->
+  <script src="js/plugins.js"></script>
 
   <!-- Інтерактивний скрипт для мобільного меню -->
   <script>

@@ -2,9 +2,9 @@
 
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live-00f0ff?style=for-the-badge&logo=github)](https://maksymivantsivpp2025.github.io/cyberlviv-academy/) [![Netlify Status](https://img.shields.io/badge/Netlify-Deployed-d91a52?style=for-the-badge&logo=netlify)](https://cyberlviv-lab6.netlify.app/) [![Vercel](https://img.shields.io/badge/Vercel-Live-000000?style=for-the-badge&logo=vercel)](https://cyberlviv-academy.vercel.app/)
 
-Офіційний адаптивний лендинг кіберспортивної академії **«КіберЛьвів»** з інтегрованим калькулятором аналізу ігрового часу, розрахунком плану тренувань, оперативними інформерами арени та адаптивною формою зворотного зв'язку з клієнтською RegEx-валідацією і кастомним модальним вікном.
+Офіційний адаптивний лендинг кіберспортивної академії **«КіберЛьвів»** з інтегрованим калькулятором аналізу ігрового часу, розрахунком плану тренувань, оперативними інформерами арени, адаптивною формою зворотного зв'язку та динамічними медіакомпонентами на базі **Vanilla JS** бібліотек.
 
-Проєкт розроблено в межах дисципліни **«Технології веброзробки та дизайну»** (Лабораторні роботи №1–9) у Національному університеті «Львівська політехніка» (Кафедра САП).
+Проєкт розроблено в межах дисципліни **«Технології веброзробки та дизайну»** (Лабораторні роботи №1–10) у Національному університеті «Львівська політехніка» (Кафедра САП).
 
 ![Прев'ю кіберарени КіберЛьвів](assets/images/hero-arena.jpg)
 
@@ -30,22 +30,29 @@
   - 4 візуальні UI-стани кожного поля (`Normal`, `Focus`, `Error`, `Success`);
   - Перевірка регулярними виразами (`REGEX_EMAIL`, `REGEX_PHONE = /^\+380\d{9}$/`, `REGEX_NAME`) та UX-обробка граничних випадків (Edge Cases);
   - Кастомне доступне модальне вікно (`role="dialog"`, `aria-modal="true"`) з закриттям через кнопку, клік по оверлею та клавішу `Escape`.
+- **Динамічні медіакомпоненти та Vanilla JS-бібліотеки через CDN (ЛР №10):**
+  - **Swiper.js v11:** адаптивний слайдер відгуків (`#reviews`, 6 слайдів) із циклічністю `loop`, автопрокруткою з `pauseOnMouseEnter`, навігацією та брейкпоінтами (`320px` → 1, `768px` → 2, `1024px` → 3 слайди);
+  - **Fancybox v5:** інтерактивна лайтбокс-галерея (`#gallery`) з графічними UI-активами ЛР №3 (`data-fancybox="cyberlviv-gallery"`), ефектом переходу `fade`, мініатюрами та зумом `Panzoom` (до `3x`);
+  - **Typed.js v2.1 & AOS.js v2.3:** ефект живого друку тексту в HUD-терміналі Hero-секції та делікатна поява блоків при скролі (із підтримкою `prefers-reduced-motion`).
 
 ---
 
 ## Стек технологій
 
 - **Розмітка:** Семантичний HTML5 (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<form>`, `<footer>`)
-- **Стилізація:** Tailwind CSS (Utility-First) + кастомні CSS3-змінні (`:root`) у `css/style.css`
-- **Скрипти:** Нативний JavaScript (ES6+, RegEx, Fetch API, DOM API) у `assets/js/validation.js` та `js/widgets.js`
-- **Іконки та типографіка:** Font Awesome 6, Google Fonts (`Orbitron`, `Inter`), оптимізована векторна графіка SVG
-- **Контроль версій та CI/CD Деплой:** Git, GitHub, Vercel, GitHub Pages, Netlify
+- **Стилізація:** Tailwind CSS (Utility-First) + кастомні CSS3-змінні (`:root`) та захист від FOUC у `css/style.css`
+- **Скрипти:** Нативний JavaScript (ES6+, RegEx, Fetch API, DOM API) у `js/plugins.js`, `assets/js/validation.js` та `js/widgets.js`
+- **JS-бібліотеки (CDN jsDelivr):** Swiper.js v11, Fancybox v5, Typed.js v2.1, AOS.js v2.3
+- **Іконки та типографіка:** Font Awesome 6, Google Fonts (`Orbitron`, `Inter`), оптимізована векторна графіка SVG та UI-активи ЛР №3
+- **Контроль версій та CI/CD Деплой:** Git, GitHub, Vercel, GitHub Pages, Netlify, StackBlitz
 
 ---
 
 ## Live Demo (Опубліковані версії сайту)
 
 - **Vercel (CI/CD Production):** [https://cyberlviv-academy.vercel.app/](https://cyberlviv-academy.vercel.app/)
+- **Галерея арени (Fancybox v5):** [https://cyberlviv-academy.vercel.app/#gallery](https://cyberlviv-academy.vercel.app/#gallery)
+- **Слайдер відгуків (Swiper.js v11):** [https://cyberlviv-academy.vercel.app/#reviews](https://cyberlviv-academy.vercel.app/#reviews)
 - **GitHub Pages:** [https://maksymivantsivpp2025.github.io/cyberlviv-academy/](https://maksymivantsivpp2025.github.io/cyberlviv-academy/)
 - **Netlify Hosting:** [https://cyberlviv-lab6.netlify.app/](https://cyberlviv-lab6.netlify.app/)
 
@@ -58,12 +65,14 @@ cyberlviv-academy/
 ├── assets/
 │   ├── fonts/          # Локальні шрифти Inter та Orbitron (.woff2)
 │   ├── icons/          # Векторний логотип та іконки переваг (.svg)
-│   ├── images/         # Медіаактиви Hero-секції (.jpg, .mp4, .webm, .svg)
+│   ├── images/         # Медіаактиви Hero та галереї ЛР №3 (gallery/*.png, *.jpg)
 │   └── js/
+│       ├── plugins.js    # Дзеркальна копія модуля ініціалізації JS-плагінів
 │       └── validation.js # Модуль клієнтської RegEx-валідації форми та модального вікна (ЛР №9)
 ├── css/
-│   └── style.css       # Кастомні змінні :root, стилі фреймів та анімації HUD
+│   └── style.css       # Кастомні змінні :root, стилі фреймів, захист від FOUC та стилі Swiper/HUD
 ├── js/
+│   ├── plugins.js      # Ініціалізація Swiper.js v11, Fancybox v5, Typed.js та AOS.js (ЛР №10)
 │   ├── validation.js   # Дзеркальна копія модуля клієнтської валідації
 │   └── widgets.js      # Асинхронний модуль погоди, точного часу та конвертера валют
 ├── .gitignore          # Правила ігнорування службових і тимчасових файлів
