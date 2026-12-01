@@ -574,6 +574,309 @@
           </article>
         </div>
 
+        <!-- Інтерактивний калькулятор ігрового часу, плану тренувань та вартості пакета (ЛР №11) -->
+        <div id="cyber-training-widget" class="mt-10 bg-cyber-surface border border-cyber-border rounded-2xl p-5 sm:p-8 shadow-card-dark hud-card-frame">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+
+            <!-- Ліва колонка: Параметри керування віджетом -->
+            <div class="lg:col-span-7 space-y-5 min-w-0">
+              <div class="border-b border-cyber-border pb-4">
+                <span class="inline-flex items-center gap-2 text-[11px] font-display font-bold tracking-widest text-cyber-cyan uppercase">
+                  <i class="fas fa-sliders" aria-hidden="true"></i>
+                  <span>Конфігуратор навантаження та пакета</span>
+                </span>
+                <h3 class="mt-1 text-xl sm:text-2xl font-display font-bold text-white">
+                  Налаштуйте параметри тренувань
+                </h3>
+                <p class="text-xs sm:text-sm text-cyber-muted mt-1">
+                  Миттєвий перерахунок графіка, індексу реакції та вартості місячної програми при зміні будь-якого параметра.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 1. Нікнейм гравця -->
+                <div>
+                  <label for="widget-nickname" class="block text-xs sm:text-sm font-display font-semibold text-white mb-2">
+                    <i class="fas fa-user-astronaut text-cyber-cyan mr-1.5" aria-hidden="true"></i>
+                    Нікнейм гравця
+                  </label>
+                  <input
+                    type="text"
+                    id="widget-nickname"
+                    maxlength="24"
+                    placeholder="Напр. s1mple_lviv"
+                    autocomplete="off"
+                    aria-invalid="false"
+                    aria-describedby="widget-error-nickname"
+                    class="w-full px-4 py-3 bg-cyber-bg border border-cyber-border rounded-lg text-sm text-white placeholder-cyber-muted/60 hover:border-cyber-cyan/50 focus:outline-none focus:border-cyber-cyan focus-visible:ring-2 focus-visible:ring-cyber-cyan/50 transition-colors duration-200 min-h-[48px]"
+                  >
+                  <p id="widget-error-nickname" class="hidden mt-1.5 text-xs text-red-400" role="alert" aria-live="polite"></p>
+                </div>
+
+                <!-- 2. Дисципліна -->
+                <div>
+                  <label for="widget-discipline" class="block text-xs sm:text-sm font-display font-semibold text-white mb-2">
+                    <i class="fas fa-crosshairs text-cyber-cyan mr-1.5" aria-hidden="true"></i>
+                    Кіберспортивна дисципліна
+                  </label>
+                  <select
+                    id="widget-discipline"
+                    aria-invalid="false"
+                    aria-describedby="widget-error-discipline"
+                    class="w-full px-4 py-3 bg-cyber-bg border border-cyber-border rounded-lg text-sm text-white hover:border-cyber-cyan/50 focus:outline-none focus:border-cyber-cyan focus-visible:ring-2 focus-visible:ring-cyber-cyan/50 transition-colors duration-200 min-h-[48px]"
+                  >
+                    <option value="cs2" selected>CS2: Pro Aim &amp; Tactics</option>
+                    <option value="valorant">Valorant: Radiant Protocol</option>
+                    <option value="dota2">Dota 2: Macro &amp; Draft</option>
+                  </select>
+                  <p id="widget-error-discipline" class="hidden mt-1.5 text-xs text-red-400" role="alert" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                <!-- 3. Ігрові години на добу (Рівень 1 HTML5-валідації: type="number" min="1" max="16" step="1" required) -->
+                <div>
+                  <label for="widget-hours" class="block text-xs sm:text-sm font-display font-semibold text-white mb-2">
+                    <i class="fas fa-clock text-cyber-neon mr-1.5" aria-hidden="true"></i>
+                    Ігрові години на добу (1–16 год)
+                  </label>
+                  <input
+                    type="number"
+                    id="widget-hours"
+                    value="4"
+                    min="1"
+                    max="16"
+                    step="1"
+                    required
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="Від 1 до 16"
+                    aria-required="true"
+                    aria-invalid="false"
+                    aria-describedby="widget-error-hours widget-info-hours"
+                    class="widget-number-input w-full px-4 py-3 bg-cyber-bg border border-cyber-border rounded-lg text-sm text-white placeholder-cyber-muted/60 hover:border-cyber-cyan/50 focus:outline-none focus:border-cyber-cyan focus-visible:ring-2 focus-visible:ring-cyber-cyan/50 transition-colors duration-200 min-h-[48px]"
+                  >
+                  <p id="widget-error-hours" class="hidden mt-1.5 text-xs text-red-400" role="alert" aria-live="polite"></p>
+                  <p id="widget-info-hours" class="hidden mt-1.5 text-xs text-cyber-cyan" role="status" aria-live="polite"></p>
+                </div>
+
+                <!-- 4. Тривалість сну -->
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <label for="widget-sleep" class="block text-xs sm:text-sm font-display font-semibold text-white">
+                      <i class="fas fa-bed text-cyber-cyan mr-1.5" aria-hidden="true"></i>
+                      Тривалість сну
+                    </label>
+                    <span id="widget-sleep-value" class="text-xs font-display font-bold text-cyber-cyan px-2.5 py-0.5 rounded-full bg-cyber-bg border border-cyber-border-cyan">8 год</span>
+                  </div>
+                  <div class="px-1 pt-2 pb-1">
+                    <input
+                      type="range"
+                      id="widget-sleep"
+                      min="4"
+                      max="12"
+                      step="1"
+                      value="8"
+                      class="cyber-range w-full"
+                    >
+                    <div class="flex items-center justify-between text-[11px] text-cyber-muted mt-2">
+                      <span>4 год</span>
+                      <span>8 год (норма)</span>
+                      <span>12 год</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5. Формат / інтенсивність програми (Radio) -->
+              <fieldset class="space-y-2.5">
+                <legend class="block text-xs sm:text-sm font-display font-semibold text-white">
+                  <i class="fas fa-layer-group text-cyber-cyan mr-1.5" aria-hidden="true"></i>
+                  Формат та інтенсивність програми
+                </legend>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <label for="widget-plan-starter" data-plan-card="starter" class="flex items-start gap-3 p-3.5 rounded-xl bg-cyber-bg border border-cyber-border hover:border-cyber-cyan/50 cursor-pointer transition-colors min-h-[48px]">
+                    <input type="radio" id="widget-plan-starter" name="widget-plan" value="starter" class="mt-1 accent-[#00f0ff]">
+                    <span class="min-w-0">
+                      <span class="block text-sm font-display font-bold text-white">Старт</span>
+                      <span class="block text-xs text-cyber-cyan font-semibold mt-0.5">2 500 грн/міс</span>
+                    </span>
+                  </label>
+
+                  <label for="widget-plan-rating" data-plan-card="rating" class="widget-plan-active flex items-start gap-3 p-3.5 rounded-xl bg-cyber-bg border border-cyber-cyan/70 hover:border-cyber-cyan/50 cursor-pointer transition-colors min-h-[48px]">
+                    <input type="radio" id="widget-plan-rating" name="widget-plan" value="rating" checked class="mt-1 accent-[#00f0ff]">
+                    <span class="min-w-0">
+                      <span class="block text-sm font-display font-bold text-white">Рейтинговий</span>
+                      <span class="block text-xs text-cyber-cyan font-semibold mt-0.5">4 200 грн/міс</span>
+                    </span>
+                  </label>
+
+                  <label for="widget-plan-pro" data-plan-card="pro" class="flex items-start gap-3 p-3.5 rounded-xl bg-cyber-bg border border-cyber-border hover:border-cyber-cyan/50 cursor-pointer transition-colors min-h-[48px]">
+                    <input type="radio" id="widget-plan-pro" name="widget-plan" value="pro" class="mt-1 accent-[#00f0ff]">
+                    <span class="min-w-0">
+                      <span class="block text-sm font-display font-bold text-white">Pro-буткемп</span>
+                      <span class="block text-xs text-cyber-cyan font-semibold mt-0.5">6 800 грн/міс</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- 6. Додаткові модулі (Checkboxes) -->
+              <fieldset class="space-y-2.5">
+                <legend class="block text-xs sm:text-sm font-display font-semibold text-white">
+                  <i class="fas fa-puzzle-piece text-cyber-neon mr-1.5" aria-hidden="true"></i>
+                  Додаткові тренувальні модулі
+                </legend>
+                <div class="grid grid-cols-1 gap-2.5">
+                  <label for="widget-opt-vod" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-cyber-bg border border-cyber-border hover:border-cyber-cyan/50 cursor-pointer transition-colors min-h-[44px]">
+                    <span class="flex items-center gap-3 text-xs sm:text-sm text-white">
+                      <input type="checkbox" id="widget-opt-vod" checked class="w-4 h-4 accent-[#00f0ff] rounded shrink-0">
+                      <span>Індивідуальний розбір VOD-демок</span>
+                    </span>
+                    <span class="text-xs font-display font-semibold text-cyber-cyan shrink-0">+800 грн</span>
+                  </label>
+
+                  <label for="widget-opt-sport" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-cyber-bg border border-cyber-border hover:border-cyber-cyan/50 cursor-pointer transition-colors min-h-[44px]">
+                    <span class="flex items-center gap-3 text-xs sm:text-sm text-white">
+                      <input type="checkbox" id="widget-opt-sport" checked class="w-4 h-4 accent-[#00f0ff] rounded shrink-0">
+                      <span>Профілактика «Спорт + Кіберспорт» (зір і постава)</span>
+                    </span>
+                    <span class="text-xs font-display font-semibold text-cyber-cyan shrink-0">+500 грн</span>
+                  </label>
+
+                  <label for="widget-opt-scrims" class="flex items-center justify-between gap-3 p-3 rounded-xl bg-cyber-bg border border-cyber-border hover:border-cyber-cyan/50 cursor-pointer transition-colors min-h-[44px]">
+                    <span class="flex items-center gap-3 text-xs sm:text-sm text-white">
+                      <input type="checkbox" id="widget-opt-scrims" class="w-4 h-4 accent-[#00f0ff] rounded shrink-0">
+                      <span>Командні праки з Pro-тренером</span>
+                    </span>
+                    <span class="text-xs font-display font-semibold text-cyber-cyan shrink-0">+1 200 грн</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Панель дій -->
+              <div class="pt-1 flex flex-wrap items-center justify-between gap-3">
+                <button
+                  type="button"
+                  id="widget-reset-btn"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-cyber-border bg-cyber-bg text-xs sm:text-sm font-medium text-cyber-muted hover:text-white hover:border-cyber-cyan/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan transition min-h-[44px]"
+                >
+                  <i class="fas fa-rotate-left" aria-hidden="true"></i>
+                  <span>Скинути параметри</span>
+                </button>
+                <span class="text-[11px] text-cyber-muted">
+                  * Автоматичний перерахунок у реальному часі
+                </span>
+              </div>
+            </div>
+
+            <!-- Права колонка: Панель телеметрії результатів (Live HUD Result Panel) -->
+            <div class="lg:col-span-5 min-w-0">
+              <div class="bg-cyber-bg border border-cyber-border rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-5 h-full min-w-0 overflow-hidden">
+                <div class="space-y-4 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyber-surface border border-cyber-border-cyan text-[10px] font-display font-bold tracking-widest text-cyber-cyan uppercase">
+                      <span class="w-2 h-2 rounded-full bg-cyber-cyan status-pulse" aria-hidden="true"></span>
+                      <span>LIVE HUD TELEMETRY</span>
+                    </span>
+                    <span id="widget-weekly-hours" class="text-xs font-display font-semibold text-cyber-muted">28 год/тиждень</span>
+                  </div>
+
+                  <h3 id="widget-profile-title" class="text-lg sm:text-xl font-display font-bold text-white border-b border-cyber-border pb-3 break-words">
+                    План тренувань: Гість · CS2
+                  </h3>
+
+                  <!-- Глобальний банер помилки віджета -->
+                  <div id="widget-global-error" class="hidden rounded-lg border border-red-500/60 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300" role="alert" aria-live="polite"></div>
+
+                  <!-- Блок розрахунку вартості -->
+                  <div class="p-4 rounded-xl bg-cyber-surface border border-cyber-border min-w-0">
+                    <p class="text-xs text-cyber-muted uppercase tracking-wider font-display">Орієнтовна вартість місячного пакета</p>
+                    <p id="widget-total-price" class="font-display font-extrabold text-2xl sm:text-3xl text-cyber-cyan mt-1 break-words" aria-live="polite">
+                      7 100 грн/міс
+                    </p>
+                    <p id="widget-price-breakdown" class="text-xs text-cyber-muted mt-1 break-words">
+                      База 4 200 + 4 год × 400 + опції 1 300 грн
+                    </p>
+                  </div>
+
+                  <!-- Добовий розподіл тренувального часу -->
+                  <div class="space-y-3">
+                    <p class="text-xs font-display font-bold uppercase tracking-wider text-cyber-muted">
+                      Добовий розподіл часу
+                    </p>
+
+                    <div class="space-y-1">
+                      <div class="flex items-center justify-between text-xs gap-2">
+                        <span id="widget-label-aim" class="text-white font-medium">Aim-розминка (25%)</span>
+                        <span id="widget-time-aim" class="font-display font-semibold text-cyber-cyan">60 хв</span>
+                      </div>
+                      <div class="h-2 w-full rounded-full bg-cyber-surface overflow-hidden">
+                        <div id="widget-bar-aim" class="widget-progress-fill h-full rounded-full bg-cyber-cyan" style="width: 25%"></div>
+                      </div>
+                    </div>
+
+                    <div class="space-y-1">
+                      <div class="flex items-center justify-between text-xs gap-2">
+                        <span id="widget-label-scrims" class="text-white font-medium">Командні праки (45%)</span>
+                        <span id="widget-time-scrims" class="font-display font-semibold text-cyber-neon">108 хв</span>
+                      </div>
+                      <div class="h-2 w-full rounded-full bg-cyber-surface overflow-hidden">
+                        <div id="widget-bar-scrims" class="widget-progress-fill h-full rounded-full bg-cyber-primary" style="width: 45%"></div>
+                      </div>
+                    </div>
+
+                    <div class="space-y-1">
+                      <div class="flex items-center justify-between text-xs gap-2">
+                        <span id="widget-label-vod" class="text-white font-medium">Розбір VOD (15%)</span>
+                        <span id="widget-time-vod" class="font-display font-semibold text-white">36 хв</span>
+                      </div>
+                      <div class="h-2 w-full rounded-full bg-cyber-surface overflow-hidden">
+                        <div id="widget-bar-vod" class="widget-progress-fill h-full rounded-full bg-indigo-400" style="width: 15%"></div>
+                      </div>
+                    </div>
+
+                    <div class="space-y-1">
+                      <div class="flex items-center justify-between text-xs gap-2">
+                        <span class="text-white font-medium">Перерви (зір і постава)</span>
+                        <span id="widget-time-breaks" class="font-display font-semibold text-emerald-400">36 хв</span>
+                      </div>
+                      <div class="h-2 w-full rounded-full bg-cyber-surface overflow-hidden">
+                        <div id="widget-bar-breaks" class="widget-progress-fill h-full rounded-full bg-emerald-400" style="width: 15%"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Блок індексу готовності та безпеки здоров'я -->
+                  <div class="p-4 rounded-xl bg-cyber-surface border border-cyber-border space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-xs font-display font-bold text-white">
+                        Індекс готовності реакції: <span id="widget-readiness-score" class="text-cyber-cyan">100%</span>
+                      </span>
+                      <span id="widget-health-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                        Оптимальний баланс
+                      </span>
+                    </div>
+                    <p id="widget-health-message" class="text-xs text-cyber-muted leading-relaxed">
+                      Оптимальне ігрове навантаження та повноцінний сон забезпечують стабільний час реакції.
+                    </p>
+                  </div>
+                </div>
+
+                <a
+                  href="#tryout"
+                  id="widget-apply-btn"
+                  class="cta-button w-full inline-flex items-center justify-center gap-2 px-5 py-3 font-display font-semibold text-sm text-white bg-cyber-primary hover:bg-cyber-primary-hover rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan transition min-h-[48px]"
+                >
+                  <span>Записатися на трайаут за цим планом</span>
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
         <!-- Панель телеметрії (семантичний aside) -->
         <aside class="mt-8 bg-cyber-surface border border-cyber-border rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-cyber-muted" aria-label="Показник ефективності розрахунку">
           <div class="flex items-center gap-3">
@@ -1717,6 +2020,9 @@
 
   <!-- Модуль ініціалізації та конфігурації JS-плагінів проєкту КіберЛьвів (ЛР №10) -->
   <script src="js/plugins.js"></script>
+
+  <!-- Інтерактивний віджет калькулятора ігрового часу та плану тренувань (ЛР №11) -->
+  <script src="js/widget.js" defer></script>
 
   <!-- Інтерактивний скрипт для мобільного меню -->
   <script>

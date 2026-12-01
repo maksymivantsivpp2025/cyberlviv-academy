@@ -4,7 +4,7 @@
 
 Офіційний адаптивний лендинг кіберспортивної академії **«КіберЛьвів»** з інтегрованим калькулятором аналізу ігрового часу, розрахунком плану тренувань, оперативними інформерами арени, адаптивною формою зворотного зв'язку та динамічними медіакомпонентами на базі **Vanilla JS** бібліотек.
 
-Проєкт розроблено в межах дисципліни **«Технології веброзробки та дизайну»** (Лабораторні роботи №1–10) у Національному університеті «Львівська політехніка» (Кафедра САП).
+Проєкт розроблено в межах дисципліни **«Технології веброзробки та дизайну»** (Лабораторні роботи №1–11) у Національному університеті «Львівська політехніка» (Кафедра САП).
 
 ![Прев'ю кіберарени КіберЛьвів](assets/images/hero-arena.jpg)
 
@@ -16,7 +16,10 @@
 
 ### Ключові можливості:
 - **Cyber-Athletic HUD Дизайн-система:** темна кіберспортивна палітра (`#0a0a0c`, `#d91a52`, `#00f0ff`) із високим контрастом за стандартом доступності **WCAG 2.2 AA**.
-- **Калькулятор ігрового часу та плану тренувань:** трикрокова модель балансу годин гри, сну, розминки Aim та розбору VOD-демок.
+- **Калькулятор ігрового часу, плану тренувань та вартості пакета (`#calculator`, ЛР №11):**
+  - Інтерактивний Vanilla JS модуль (`js/widget.js`) із миттєвим перерахунком вартості місячного курсу, добового розподілу годин (Aim, праки, VOD, перерви) та індексу готовності реакції на базі 6 параметрів (`text`, `select`, `number`, `range`, `radio`, `checkbox`);
+  - Повне **захисне програмування (Defensive Programming)** на 3 рівнях: HTML5-обмеження (`type="number"`, `min="1"`, `max="16"`, `required`), JavaScript-валідація та нормалізація Edge Cases (порожнє поле, `0`, від'ємні значення, переповнення / `Infinity`, дробові числа, невалідний `select`, `null`-гварди DOM) та XSS-захист через безпечне виведення `.textContent`;
+  - Повна ізоляція коду через IIFE + `'use strict'` (0 глобальних змінних у `window`, 0 помилок у Chrome DevTools Console).
 - **Мультимедійні інтеграції (Embedding):**
   - Нативне HTML5-відео (`<video>` WebM/MP4) у Hero-секції;
   - Адаптивний плеєр YouTube (`<iframe>` з `aspect-ratio: 16 / 9` та `loading="lazy"`);
@@ -41,7 +44,7 @@
 
 - **Розмітка:** Семантичний HTML5 (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<form>`, `<footer>`)
 - **Стилізація:** Tailwind CSS (Utility-First) + кастомні CSS3-змінні (`:root`) та захист від FOUC у `css/style.css`
-- **Скрипти:** Нативний JavaScript (ES6+, RegEx, Fetch API, DOM API) у `js/plugins.js`, `assets/js/validation.js` та `js/widgets.js`
+- **Скрипти:** Нативний JavaScript (ES6+, RegEx, Fetch API, DOM API, Defensive Programming) у `js/widget.js`, `js/plugins.js`, `assets/js/validation.js` та `js/widgets.js`
 - **JS-бібліотеки (CDN jsDelivr):** Swiper.js v11, Fancybox v5, Typed.js v2.1, AOS.js v2.3
 - **Іконки та типографіка:** Font Awesome 6, Google Fonts (`Orbitron`, `Inter`), оптимізована векторна графіка SVG та UI-активи ЛР №3
 - **Контроль версій та CI/CD Деплой:** Git, GitHub, Vercel, GitHub Pages, Netlify, StackBlitz
@@ -51,6 +54,7 @@
 ## Live Demo (Опубліковані версії сайту)
 
 - **Vercel (CI/CD Production):** [https://cyberlviv-academy.vercel.app/](https://cyberlviv-academy.vercel.app/)
+- **Інтерактивний калькулятор тренувань (ЛР №11):** [https://cyberlviv-academy.vercel.app/#calculator](https://cyberlviv-academy.vercel.app/#calculator)
 - **Галерея арени (Fancybox v5):** [https://cyberlviv-academy.vercel.app/#gallery](https://cyberlviv-academy.vercel.app/#gallery)
 - **Слайдер відгуків (Swiper.js v11):** [https://cyberlviv-academy.vercel.app/#reviews](https://cyberlviv-academy.vercel.app/#reviews)
 - **Хмарна IDE StackBlitz (Live Import):** [https://stackblitz.com/github/maksymivantsivpp2025/cyberlviv-academy](https://stackblitz.com/github/maksymivantsivpp2025/cyberlviv-academy)
@@ -75,6 +79,7 @@ cyberlviv-academy/
 ├── js/
 │   ├── plugins.js      # Ініціалізація Swiper.js v11, Fancybox v5, Typed.js та AOS.js (ЛР №10)
 │   ├── validation.js   # Дзеркальна копія модуля клієнтської валідації
+│   ├── widget.js       # Інтерактивний калькулятор тренувань із 3-рівневим захистом Edge Cases (ЛР №11)
 │   └── widgets.js      # Асинхронний модуль погоди, точного часу та конвертера валют
 ├── .gitignore          # Правила ігнорування службових і тимчасових файлів
 ├── index.html          # Головна сторінка лендингу «КіберЛьвів»

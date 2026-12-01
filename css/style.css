@@ -289,3 +289,68 @@ html {
   --fancybox-bg: rgba(7, 8, 9, 0.94);
   --fancybox-accent-color: #00f0ff;
 }
+
+/* ==========================================================================
+   ІНТЕРАКТИВНИЙ ВІДЖЕТ КАЛЬКУЛЯТОРА (CYBER-ATHLETIC HUD • ЛР №11)
+   ========================================================================== */
+
+input[type="range"].cyber-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-border);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].cyber-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  border: 2px solid var(--color-background);
+  box-shadow: var(--shadow-glow-cyan);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+input[type="range"].cyber-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].cyber-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  border: 2px solid var(--color-background);
+  box-shadow: var(--shadow-glow-cyan);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+input[type="range"].cyber-range:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-accent);
+}
+
+.widget-progress-fill {
+  transition: width 0.3s ease;
+}
+
+.widget-number-input {
+  color-scheme: dark;
+}
+
+.widget-plan-active {
+  border-color: rgba(0, 240, 255, 0.75);
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.16);
+}
+
+.widget-input-error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.45);
+}
