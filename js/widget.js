@@ -8,6 +8,7 @@
 
   const MIN_HOURS = 1;
   const MAX_HOURS = 16;
+  const MAX_DAY_HOURS = 24;
   const HOUR_RATE = 400;
   const MIN_SLEEP = 4;
   const MAX_SLEEP = 12;
@@ -427,20 +428,53 @@
           healthBadgeEl.textContent = 'Критичне перевантаження';
           healthBadgeEl.className =
             'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/15 text-red-400 border border-red-500/30';
-          setText(
-            healthMessageEl,
-            'Критично низький індекс реакції (' +
-              readiness +
-              '%). Негайно скоротіть ігровий час та збільште тривалість сну до 8 годин.'
-          );
+          if (sleep < 8) {
+            setText(
+              healthMessageEl,
+              'Критично низький індекс реакції (' +
+                readiness +
+                '%). Негайно скоротіть ігровий час та збільште тривалість сну щонайменше до 8 годин.'
+            );
+          } else {
+            setText(
+              healthMessageEl,
+              'Критично низький індекс реакції (' +
+                readiness +
+                '%). Навіть достатній сон (' +
+                sleep +
+                ' год) не компенсує надмірне ігрове навантаження (' +
+                hours +
+                ' год/добу) — скоротіть гру до 4–5 год.'
+            );
+          }
         } else if (hours > 5 || sleep < 7) {
           healthBadgeEl.textContent = 'Ризик перевтоми (Aim Lag)';
           healthBadgeEl.className =
             'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30';
-          setText(
-            healthMessageEl,
-            'Перевищення рекомендованого навантаження (>5 год/добу або дефіцит сну <7 год). Додайте перерви для зору та сну.'
-          );
+          if (hours > 5 && sleep < 7) {
+            setText(
+              healthMessageEl,
+              'Перевищення навантаження (' +
+                hours +
+                ' год/добу) у поєднанні з дефіцитом сну (' +
+                sleep +
+                ' год). Скоротіть ігровий час та додайте сон до 8 год.'
+            );
+          } else if (hours > 5) {
+            setText(
+              healthMessageEl,
+              'Перевищення рекомендованого ігрового часу (' +
+                hours +
+                ' год/добу > 5 год). Робіть перерви для зору й постави кожні 45 хвилин.'
+            );
+          } else {
+            setText(
+              healthMessageEl,
+              'Дефіцит сну (' +
+                sleep +
+                ' год/добу < 7 год) сповільнює реакцію (Aim Lag). Рекомендується щонайменше 8 годин сну.'
+            );
+          }
         } else {
           healthBadgeEl.textContent = 'Оптимальний баланс';
           healthBadgeEl.className =
@@ -458,6 +492,17 @@
       }
     }
 
+    function setSleepBadgeState(isError) {
+      if (!sleepValueEl) return;
+      if (isError) {
+        sleepValueEl.classList.remove('text-cyber-cyan', 'border-cyber-border-cyan');
+        sleepValueEl.classList.add('text-red-400', 'border-red-500/60');
+      } else {
+        sleepValueEl.classList.remove('text-red-400', 'border-red-500/60');
+        sleepValueEl.classList.add('text-cyber-cyan', 'border-cyber-border-cyan');
+      }
+    }
+
     function calculate() {
       try {
         const safeNickname = validateNickname(nicknameInput, errorNicknameEl);
@@ -465,6 +510,11 @@
         const disc = DISCIPLINES[disciplineKey];
         const sleep = sanitizeSleep(sleepInput);
         const planKey = getSelectedPlan();
+
+        setSleepBadgeState(false);
+        if (hoursInput) {
+          hoursInput.setAttribute('max', String(Math.min(MAX_HOURS, MAX_DAY_HOURS - sleep)));
+        }
 
         setText(profileTitleEl, 'План тренувань: ' + safeNickname + ' · ' + disc.name);
         setText(sleepValueEl, sleep + ' год');
@@ -476,6 +526,30 @@
         if (!hoursResult.valid) {
           keepNormalizationInfoOnce = false;
           renderErrorState(hoursResult.error);
+          return;
+        }
+
+        const totalDayHours = hoursResult.value + sleep;
+        if (totalDayHours > MAX_DAY_HOURS) {
+          const maxAllowedHours = MAX_DAY_HOURS - sleep;
+          keepNormalizationInfoOnce = false;
+          setSleepBadgeState(true);
+          renderErrorState(
+            'У добі лише 24 години: ' +
+              hoursResult.value +
+              ' год гри + ' +
+              sleep +
+              ' год сну = ' +
+              totalDayHours +
+              ' год. При ' +
+              sleep +
+              ' год сну максимум ' +
+              maxAllowedHours +
+              ' год гри.',
+            'Логічний конфлікт доби (' +
+              totalDayHours +
+              ' / 24 год): зменшіть кількість ігрових годин або тривалість сну.'
+          );
           return;
         }
 
@@ -555,6 +629,7 @@
         clearFieldError(disciplineSelect, errorDisciplineEl);
         clearFieldError(hoursInput, errorHoursEl);
         clearFieldInfo(infoHoursEl);
+        setSleepBadgeState(false);
 
         calculate();
       });
