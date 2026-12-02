@@ -9,6 +9,7 @@
   const MIN_HOURS = 1;
   const MAX_HOURS = 16;
   const MAX_DAY_HOURS = 24;
+  const MAX_BAR_REFERENCE_MINUTES = MAX_HOURS * 60 * 0.45;
   const HOUR_RATE = 400;
   const MIN_SLEEP = 4;
   const MAX_SLEEP = 12;
@@ -63,6 +64,14 @@
     if (el) {
       el.style.width = pct;
     }
+  }
+
+  function calcBarWidthPercent(minutes) {
+    if (!Number.isFinite(minutes) || minutes <= 0) {
+      return '0%';
+    }
+    const pct = Math.min(100, Math.max(3, Math.round((minutes / MAX_BAR_REFERENCE_MINUTES) * 100)));
+    return pct + '%';
   }
 
   function setFieldError(inputEl, errorEl, message) {
@@ -416,10 +425,10 @@
       setText(timeVodEl, vodMin + ' хв');
       setText(timeBreaksEl, breaksMin + ' хв');
 
-      setStyleWidth(barAimEl, disc.ratios.aim * 100 + '%');
-      setStyleWidth(barScrimsEl, disc.ratios.scrims * 100 + '%');
-      setStyleWidth(barVodEl, disc.ratios.vod * 100 + '%');
-      setStyleWidth(barBreaksEl, disc.ratios.breaks * 100 + '%');
+      setStyleWidth(barAimEl, calcBarWidthPercent(aimMin));
+      setStyleWidth(barScrimsEl, calcBarWidthPercent(scrimsMin));
+      setStyleWidth(barVodEl, calcBarWidthPercent(vodMin));
+      setStyleWidth(barBreaksEl, calcBarWidthPercent(breaksMin));
 
       setText(readinessScoreEl, readiness + '%');
 
