@@ -44,6 +44,18 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Явний видимий контур клавіатурного фокусу (WCAG 2.2 AA — без видалення outline) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 /* Фірмовий багатошаровий радіальний фон першого екрана (Hero Backdrop) */
 .hero-hud-backdrop {
   background-color: var(--color-background);
@@ -235,9 +247,10 @@ html {
 
 /* 3. Кастомізація пагінації Swiper у фірмовій палітрі Cyber-Athletic HUD */
 .reviews-swiper-pagination .swiper-pagination-bullet {
-  width: 10px;
-  height: 10px;
-  background-color: #3a3f4f;
+  width: 12px;
+  height: 12px;
+  margin: 0 6px !important;
+  background-color: #6b7280;
   opacity: 1;
   transition: width 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -249,11 +262,13 @@ html {
   box-shadow: var(--shadow-glow-cyan);
 }
 
-/* 4. Кнопки навігації слайдера */
+/* 4. Кнопки навігації слайдера (тач-ціль >= 48x48px за стандартами Google) */
 .reviews-swiper-prev,
 .reviews-swiper-next {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
   border-radius: 9999px;
   border: 1px solid var(--color-border);
   background-color: var(--color-surface);
@@ -353,4 +368,37 @@ input[type="range"].cyber-range:focus-visible {
 .widget-input-error {
   border-color: #ef4444;
   box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.45);
+}
+
+/* ==========================================================================
+   БЛОК QR-КОДУ ТА КАСТОМНІ TOAST-СПОВІЩЕННЯ (ЗАМІСТЬ ALERT • ЛР №12)
+   ========================================================================== */
+#qr-code-container canvas,
+#qr-code-container img {
+  display: block;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.cyber-toast {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 70;
+  max-width: 22rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  background-color: rgba(18, 19, 24, 0.96);
+  color: #ffffff;
+  box-shadow: var(--shadow-glow-cyan), 0 12px 28px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.cyber-toast.is-error {
+  border-color: rgba(239, 68, 68, 0.7);
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.35), 0 12px 28px rgba(0, 0, 0, 0.6);
 }
