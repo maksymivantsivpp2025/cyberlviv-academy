@@ -44,6 +44,14 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Гарантоване приховування іконок Font Awesome із класом .hidden після асинхронного завантаження CDN */
+.fas.hidden,
+.far.hidden,
+.fab.hidden,
+.fa.hidden {
+  display: none !important;
+}
+
 /* Явний видимий контур клавіатурного фокусу (WCAG 2.2 AA — без видалення outline) */
 a:focus-visible,
 button:focus-visible,
